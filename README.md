@@ -1,5 +1,7 @@
 # Sencif
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Lightweight, intention-driven software development framework with AI agents and document-based traceability.**
 
 Sencif organizes project development into iterations. The user defines what they want to achieve and the conditions the result must meet; the AI agent plans, implements, tests and documents each increment following a set of version-controlled instructions.
@@ -20,10 +22,11 @@ The [`environment`](.agents/skills/environment/SKILL.md) skill helps identify, p
 ## 2. Installation in an existing project
 
 1. Download the Sencif ZIP package from the **Releases** section of the GitHub distribution repository.
-2. Extract it into a temporary directory, not directly over your project. The package contains `AGENTS.md`, `.agents/` and this README, without its own `.git` repository.
+2. Extract it into a temporary directory, not directly over your project. The package contains `AGENTS.md`, `.agents/`, this README, `LICENSE` and `TRADEMARK.md`, without its own `.git` repository.
 3. Copy the entire `.agents/` directory and `AGENTS.md` to your project root. If either already exists, review and merge their contents: do not overwrite existing instructions, configuration or iteration documentation. In particular, your project's `AGENTS.md` must include the instruction to consult `.agents/index.md`, preserving other applicable rules and resolving any contradictions.
 4. Keep your application's README if one exists. This README is the Sencif guide; consult it from the package or save it under another name, such as `SENCIF.md`.
-5. Open the project root in your editor or coding agent. Check that the hidden `.agents/` directory has been copied correctly and that the agent can read it.
+5. Keep a copy of the Sencif `LICENSE` and `TRADEMARK.md` alongside the framework (for example as `.agents/LICENSE-Sencif` and `.agents/TRADEMARK-Sencif.md`). Do not overwrite the application’s own license or brand policy.
+6. Open the project root in your editor or coding agent. Check that the hidden `.agents/` directory has been copied correctly and that the agent can read it.
 
 The result will resemble the following (application files are illustrative):
 
@@ -315,4 +318,7 @@ For a cross-project report, use the `documentation` skill. By default it generat
 - Keep historical documents and code in the same repository. When updating Sencif, review differences in its rules, templates and skills before incorporating them; never automatically replace your application's definition, catalog or iterations with another version's examples.
 
 For the complete normative behavior, always consult [`.agents/index.md`](.agents/index.md). This README is an installation and usage guide, not a second source of framework rules.
-# Sencif
+
+## License and brand
+
+Sencif is free for personal and commercial use under the [MIT License](LICENSE). Copyright (c) 2026 Antonio R. Padrón Ferrer. Projects developed with Sencif may retain their own license. Keep the MIT copyright and permission notice with copies or substantial portions of Sencif. The Sencif name and official logo are governed separately by the [brand policy](TRADEMARK.md).
