@@ -1,0 +1,19 @@
+@startuml
+' SimpleCalc - Target architecture, no code implemented.
+title SimpleCalc - Target logical architecture
+skinparam componentStyle rectangle
+skinparam shadowing false
+left to right direction
+
+actor "User" as User
+component "Presentation\n(main.py)" as Presentation
+component "Calculation logic\n(calculator.py)" as Calculator
+
+User --> Presentation : arguments / result
+Presentation ..> Calculator : requests calculation
+
+note bottom of Calculator
+  Independent of the console.
+  Addition and subtraction are the target scope.
+end note
+@enduml
