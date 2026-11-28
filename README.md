@@ -22,7 +22,7 @@ The [`environment`](.agents/skills/environment/SKILL.md) skill helps identify, p
 ## 2. Installation in an existing project
 
 1. Download the Sencif ZIP package from the **Releases** section of the GitHub distribution repository.
-2. Extract it into a temporary directory, not directly over your project. The package contains `AGENTS.md`, `.agents/`, this README, `LICENSE` and `TRADEMARK.md`, without its own `.git` repository.
+2. Extract it into a temporary directory, not directly over your project. The package contains `AGENTS.md`, `.agents/`, this README, `CHANGELOG.md`, `LICENSE` and `TRADEMARK.md`, without its own `.git` repository.
 3. Copy the entire `.agents/` directory and `AGENTS.md` to your project root. If either already exists, review and merge their contents: do not overwrite existing instructions, configuration or iteration documentation. In particular, your project's `AGENTS.md` must include the instruction to consult `.agents/index.md`, preserving other applicable rules and resolving any contradictions.
 4. Keep your application's README if one exists. This README is the Sencif guide; consult it from the package or save it under another name, such as `SENCIF.md`.
 5. Keep a copy of the Sencif `LICENSE` and `TRADEMARK.md` alongside the framework (for example as `.agents/LICENSE-Sencif` and `.agents/TRADEMARK-Sencif.md`). Do not overwrite the application’s own license or brand policy.
@@ -122,16 +122,17 @@ Skills are optional: you can manually edit documents following their templates. 
 | `/intention` | Recommends subsequent intentions based on requirements, the catalog, code map, tasks and available validations. Does not create an intention until one is selected, unless expressly delegated. |
 | `/intention <name>` | Creates a new intention and completes it through questions, or reads and allows modification of an existing one. Does not activate execution. |
 | `/documentation` | Exports the requirements catalog and traceability matrix in Markdown, CSV and PDF. Reflects recorded evidence; does not run application tests. |
+| `/trace` | Answers natural-language traceability questions in read-only mode. Prioritizes the code map and documented links, consulting source code only when needed. |
 
 ### Invocation from the AI agent
 
-Skill syntax and discovery depend on the agent used. The invocations above are functional names, not terminal commands or commands automatically registered by Sencif. Use your agent's native skill mechanism when available (for example, `$environment`, `$project-definition`, `$intention` or `$documentation` references when supported).
+Skill syntax and discovery depend on the agent used. The invocations above are functional names, not terminal commands or commands automatically registered by Sencif. Use your agent's native skill mechanism when available (for example, `$environment`, `$project-definition`, `$intention`, `$documentation` or `$trace` references when supported).
 
 If your agent does not automatically discover `.agents/skills/`, you can use their instructions directly without moving files. For example, ask it:
 
 > Use the skill in `.agents/skills/project-definition/SKILL.md` to define the existing application. Do not execute the iteration yet.
 
-Consult [project-definition](.agents/skills/project-definition/SKILL.md), [environment](.agents/skills/environment/SKILL.md), [intention](.agents/skills/intention/SKILL.md) and [documentation](.agents/skills/documentation/SKILL.md) for their complete procedures.
+Consult [project-definition](.agents/skills/project-definition/SKILL.md), [environment](.agents/skills/environment/SKILL.md), [intention](.agents/skills/intention/SKILL.md), [documentation](.agents/skills/documentation/SKILL.md) and [trace](.agents/skills/trace/SKILL.md) for their complete procedures.
 
 A supporting skill's instructions apply to that specific operation; reserve iteration execution for an explicit development request. Definition, intention recommendations and diagnostics do not imply approval or automatic execution of a plan.
 
@@ -307,6 +308,8 @@ Requirement (REQ-XXX)
 ```
 
 Use cases link to their corresponding plan through stable anchors; code is linked by file and the public operation is identified without line numbers. Tasks preserve history; the map represents current traceability.
+
+For interactive traceability queries, use the `trace` skill. For example, ask which classes implement `REQ-001`, which requirements a method satisfies, or which tasks remain pending. Location queries use documented names and links without opening source code when the map is sufficient.
 
 For a cross-project report, use the `documentation` skill. By default it generates Markdown, CSV and PDF with its exporter. The script requires Python and, for PDF generation with the included exporter, ReportLab in the selected interpreter. The skill provides alternatives and must declare limitations if a format cannot be produced.
 
