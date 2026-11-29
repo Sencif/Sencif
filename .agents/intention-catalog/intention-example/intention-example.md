@@ -4,7 +4,7 @@
 
 Allow the user to add two integers from the console and obtain the result immediately. The aim is to provide a first functional, executable increment of SimpleCalc.
 
-This intention covers REQ-001 and partially addresses REQ-003, according to the [global project definition](../../project-definition.md).
+This intention covers [REQ-001](../../project-definition.md#req-001) and partially addresses [REQ-003](../../project-definition.md#req-003), according to the [global project definition](../../project-definition.md).
 
 ## 2. Domain Context
 

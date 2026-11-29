@@ -142,7 +142,7 @@ To try Sencif without touching an actual application, extract the package into a
 
 ### Step 1. Read the global definition
 
-Open [project-definition.md](.agents/project-definition.md). SimpleCalc defines addition (`REQ-001`), subtraction (`REQ-002`) and input validation (`REQ-003`), with a two-component architecture described in [arch.puml](.agents/arch.puml).
+Open [project-definition.md](.agents/project-definition.md). SimpleCalc defines addition ([REQ-001](.agents/project-definition.md#req-001)), subtraction ([REQ-002](.agents/project-definition.md#req-002)) and input validation ([REQ-003](.agents/project-definition.md#req-003)), with a two-component architecture described in [arch.puml](.agents/arch.puml).
 
 Run the `environment` skill to check Python, testing tools and SVG generation with PlantUML. Resolve blockers before developing.
 
@@ -307,7 +307,11 @@ Requirement (REQ-XXX)
             └── Relevant public operations
 ```
 
-Use cases link to their corresponding plan through stable anchors; code is linked by file and the public operation is identified without line numbers. Tasks preserve history; the map represents current traceability.
+Each global requirement must have a unique `REQ-XXX` identifier and a matching explicit HTML anchor immediately before its heading, such as `<a id="req-001"></a>` for `REQ-001`. Keep the anchor stable even if the requirement title changes. Intentions, plans, tasks, validation reports and the code map use relative Markdown links to the corresponding requirement anchors when created or updated. For example, `[REQ-001](../../project-definition.md#req-001)` links to a requirement from an intention or iteration document.
+
+Before planning, the agent checks requirement identifiers and anchors and verifies that the requirements referenced by the intention exist. If any identifier or anchor is missing, duplicated or inconsistent, it stops and requests correction of the global definition, for example through the `project-definition` skill. The global definition is not modified during iteration execution.
+
+Use cases link to their corresponding plan through stable anchors; code is linked by file and the public operation is identified without line numbers. Tasks preserve history; the map represents current traceability. Historical documents are not rewritten solely to normalize requirement links.
 
 For interactive traceability queries, use the `trace` skill. For example, ask which classes implement `REQ-001`, which requirements a method satisfies, or which tasks remain pending. Location queries use documented names and links without opening source code when the map is sufficient.
 

@@ -12,14 +12,17 @@ Develop a console calculator that performs basic arithmetic operations on two in
 
 Requirements describe the target scope; they may be completed across several iterations.
 
+<a id="req-001"></a>
 ### REQ-001 — Addition
 
 The user can enter two integers and obtain their sum.
 
+<a id="req-002"></a>
 ### REQ-002 — Subtraction
 
 The user can enter two integers and obtain the result of subtracting the second from the first.
 
+<a id="req-003"></a>
 ### REQ-003 — Input Validation
 
 The application rejects unsupported operations, non-integer operands and invocations with an incorrect number of arguments. It displays a clear message and exits with a nonzero exit code, without displaying an incorrect result.
