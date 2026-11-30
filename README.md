@@ -294,6 +294,7 @@ After completing the first iteration, the documentation structure will resemble 
 - **Plan:** use cases, related requirements and planned tasks.
 - **Tasks:** status through Markdown checkboxes and links to actual code (components, implementation elements and public operations), use cases and diagrams. Unperformed tasks remain unchecked.
 - **Validation:** relates each success criterion to performed checks and results, including failures or unexecuted tests. Includes necessary regression tests.
+- **AI agent participation:** records the agents involved in each iteration, including their provider, model, activities and date. Planning contributions are recorded in the plan and consolidated in the validation report.
 - **Diagrams:** two per completed task, a component diagram and a sequence diagram. `.puml` files are editable sources and `.svg` files their navigable visual representations. They are actually generated with PlantUML and checked against code, with relative links to source files.
 - **Code map:** cumulative index updated with each iteration's documentation. Preserves previous traceability and identifies reusable code without inspecting the whole repository.
 
